@@ -1,3 +1,4 @@
+import { logCmsFallbackUsed, logCmsRequestCompleted } from "./posthog-logs";
 import { projects as staticProjects } from "./projects";
 
 const API_URL = process.env.API_URL ?? "https://api.n-muhammad.uz/graphql";
@@ -60,6 +61,7 @@ async function gql<T>(query: string, variables?: Record<string, unknown>): Promi
 	if (body.errors?.length || !body.data) {
 		throw new Error(`API: ${body.errors?.[0]?.message ?? res.status}`);
 	}
+	logCmsRequestCompleted();
 	return body.data;
 }
 
@@ -74,6 +76,7 @@ export async function getProjects(): Promise<Project[]> {
 		);
 		return projects;
 	} catch (err) {
+		logCmsFallbackUsed("projects");
 		console.error("getProjects: statik ro'yxat ishlatildi", err);
 		const status = { live: "LIVE", wip: "IN_PROGRESS", archived: "ARCHIVED" } as const;
 		return staticProjects.map((p) => ({
@@ -101,6 +104,7 @@ export async function getProfile(): Promise<Profile | null> {
 		);
 		return profile;
 	} catch (err) {
+		logCmsFallbackUsed("profile");
 		console.error("getProfile", err);
 		return null;
 	}
@@ -113,6 +117,7 @@ export async function getPosts(): Promise<PostSummary[]> {
 		);
 		return posts;
 	} catch (err) {
+		logCmsFallbackUsed("posts");
 		console.error("getPosts", err);
 		return [];
 	}
@@ -134,6 +139,7 @@ export async function getActiveDocuments(): Promise<ActiveDocument[]> {
 		);
 		return activeDocuments;
 	} catch (err) {
+		logCmsFallbackUsed("documents");
 		console.error("getActiveDocuments", err);
 		return [];
 	}

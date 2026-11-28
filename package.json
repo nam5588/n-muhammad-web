@@ -8,9 +8,14 @@
     "start": "next start"
   },
   "dependencies": {
+    "@opentelemetry/api-logs": "^0.223.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.301.2",
+    "@opentelemetry/resources": "^3.1.1",
+    "@opentelemetry/sdk-logs": "^3.1.1",
     "@vercel/analytics": "^1.4.1",
     "marked": "^16.4.2",
     "next": "^15.2.6",
+    "posthog-js": "^1.455.4",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"
   },
