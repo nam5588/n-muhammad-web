@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import posthog from "posthog-js";
 import type { ActiveDocument } from "@/lib/cms";
 import styles from "./ResumeDialog.module.css";
 
@@ -34,9 +35,22 @@ export default function ResumeDialog({
 	const lang = languages.includes(language) ? language : languages[0];
 	const href = `/${type === "RESUME" ? "resume" : "portfolio"}?lang=${lang.toLowerCase()}&download=1`;
 
+	const openDialog = () => {
+		posthog.capture("resume_dialog_opened", { available_document_types: types.length });
+		dialog.current?.showModal();
+	};
+
+	const downloadDocument = () => {
+		posthog.capture("document_downloaded", {
+			document_type: type.toLowerCase(),
+			language: lang.toLowerCase(),
+		});
+		dialog.current?.close();
+	};
+
 	return (
 		<>
-			<button type="button" className={className ?? styles.trigger} onClick={() => dialog.current?.showModal()}>
+			<button type="button" className={className ?? styles.trigger} onClick={openDialog}>
 				{label}
 			</button>
 			<dialog
@@ -78,7 +92,7 @@ export default function ResumeDialog({
 						</div>
 					</fieldset>
 
-					<a href={href} className={styles.download} onClick={() => dialog.current?.close()}>
+					<a href={href} className={styles.download} onClick={downloadDocument}>
 						Download {TYPE_LABEL[type]} (PDF)
 					</a>
 				</div>

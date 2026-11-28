@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 
+import { PostHogInit } from "@/components/posthog-init";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({
 				`}} />
 			</head>
 			<body>
+				<PostHogInit />
 				{children}
 				{/* Vercel Analytics — tracks page views automatically, no config needed */}
 				<Analytics />

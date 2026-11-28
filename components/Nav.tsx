@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import posthog from "posthog-js";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -29,6 +30,7 @@ export default function Nav() {
 	const toggleTheme = () => {
 		const next = theme === "light" ? "dark" : "light";
 		setTheme(next);
+		posthog.capture("theme_changed", { theme: next });
 		document.documentElement.setAttribute("data-theme", next);
 		localStorage.setItem("theme", next);
 	};
